@@ -1,0 +1,13 @@
+services:
+  guidasworld_container:
+    build: .
+    container_name: guidasworld_container
+    hostname: guidasworldtech
+    tty: true
+    stdin_open: true
+    volumes:
+      - ./persist:/home/dave
+    ports:
+      - "8080:80"
+      - "2222:22"
+    restart: unless-stopped
